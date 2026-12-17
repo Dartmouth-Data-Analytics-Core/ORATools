@@ -77,7 +77,7 @@ For a guide to reading the diagnostic figures, see [DIAGNOSTICS.md](DIAGNOSTICS.
 
 ## AI Use Disclosure
 
-Parts of this package's architecture, tests, and documentation were developed with the assistance of [Claude](https://www.anthropic.com/claude) (Anthropic), an AI assistant. **The underlying code and logic behind all functions was written BY HUMANS.** All AI-assisted work was reviewed, tested, and edited by the author, who takes full responsibility for the package.
+Parts of this package's architecture, tests, and documentation were developed with the assistance of [Claude](https://www.anthropic.com/claude) (Anthropic), an AI assistant. **The underlying code and logic behind all functions was written BY HUMANS.** 
 
 
 ## Authors and Maintainers
