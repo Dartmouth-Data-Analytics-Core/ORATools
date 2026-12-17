@@ -1,0 +1,47 @@
+Package: ORATools
+Title: Single-Cell Gene Ontology Over-Representation Networks
+Version: 1.0.0
+Authors@R: c(
+    person("Mike", "Martinez", email = "mike.j.martinez99@gmail.com",
+           role = c("aut", "cre"), comment = "Creator"),
+    person("Owen", "Wilkins", email = "owen.michael.wilkins@dartmouth.edu",
+           role = c("aut"), comment = "Co-maintainer")
+    )
+Description: Utility functions for downstream single-cell RNA-seq analysis,
+    including cluster-specific differential expression testing via Seurat,
+    Gene Ontology over-representation analysis via clusterProfiler, Jaccard-
+    overlap network construction with Leiden community detection via igraph,
+    and word cloud visualization of network cluster themes via ggwordcloud.
+    Designed for use with 10x Genomics Flex datasets processed through the
+    Seurat pipeline.
+License: MIT + file LICENSE
+URL: https://dartmouth-data-analytics-core.github.io/ORATools/, https://github.com/Dartmouth-Data-Analytics-Core/ORATools
+BugReports: https://github.com/Dartmouth-Data-Analytics-Core/ORATools/issues
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Depends:
+    R (>= 4.1.0)
+Imports:
+    AnnotationDbi,
+    cli,
+    clusterProfiler,
+    dplyr,
+    ggforce,
+    ggplot2,
+    ggraph,
+    ggwordcloud,
+    GO.db,
+    igraph (>= 2.1.0),
+    patchwork,
+    scales,
+    Seurat,
+    stringr,
+    withr
+Suggests:
+    org.Mm.eg.db,
+    org.Hs.eg.db,
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr

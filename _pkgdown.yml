@@ -1,0 +1,8 @@
+url: https://dartmouth-data-analytics-core.github.io/ORATools/
+template:
+  bootstrap: 5
+
+home:
+  sidebar:
+    structure: [links, license, community, authors, dev]
+
