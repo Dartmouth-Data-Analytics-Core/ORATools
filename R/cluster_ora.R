@@ -120,18 +120,28 @@ run_go_ora <- function(de_list,
       return(NULL)
     }
 
-    ego <- clusterProfiler::enrichGO(
-      gene          = genes,
-      OrgDb         = org_db,
-      keyType       = keyType,
-      universe      = clust_universe,
-      ont           = ont,
-      minGSSize     = 5,
-      maxGSSize     = 300,
-      pAdjustMethod = "BH",
-      qvalueCutoff  = qvalueCutoff,
-      readable      = TRUE
-    )
+    # Leave `universe` out when there is none, instead of passing NULL:
+    # clusterProfiler 4.22 only checks missing(universe), so an explicit NULL
+    # fails with "object 'universe_ids' not found".
+    .enrich_go <- function(...) {
+      clusterProfiler::enrichGO(
+        gene          = genes,
+        OrgDb         = org_db,
+        keyType       = keyType,
+        ont           = ont,
+        minGSSize     = 5,
+        maxGSSize     = 300,
+        pAdjustMethod = "BH",
+        qvalueCutoff  = qvalueCutoff,
+        readable      = TRUE,
+        ...
+      )
+    }
+    ego <- if (is.null(clust_universe)) {
+      .enrich_go()
+    } else {
+      .enrich_go(universe = clust_universe)
+    }
 
     if (!is.null(ego)) {
       ego@result$cluster <- clust

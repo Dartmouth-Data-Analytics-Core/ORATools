@@ -137,3 +137,25 @@ test_that("run_go_ora writes the QC CSV inside an outputDir without a trailing s
   expect_false(file.exists(paste0(outdir, "GO_ORA_QC_summary.csv")))
   unlink(outdir, recursive = TRUE)
 })
+
+test_that("run_go_ora only passes universe to enrichGO when there is one", {
+  # clusterProfiler 4.22 fails on an explicit `universe = NULL`
+  skip_if_not_installed("org.Hs.eg.db")
+  omitted <- logical()
+  local_mocked_bindings(
+    enrichGO = function(gene, ..., universe) {
+      omitted <<- c(omitted, missing(universe))
+      NULL
+    },
+    .package = "clusterProfiler"
+  )
+  input <- mock_ora_input()["Fib"]
+  run <- function(...) {
+    suppressMessages(run_go_ora(input, org.Hs.eg.db::org.Hs.eg.db, ...))
+  }
+
+  run()
+  run(universe = input$Fib$tested$gene)
+  run(use_tested_universe = TRUE)
+  expect_equal(omitted, c(TRUE, FALSE, FALSE))
+})
