@@ -8,6 +8,7 @@
  [![docs: pkgdown](https://img.shields.io/badge/docs-pkgdown-blue.svg)](https://dartmouth-data-analytics-core.github.io/ORATools/)
  ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
  [![R-CMD-check](https://github.com/Dartmouth-Data-Analytics-Core/ORATools/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Dartmouth-Data-Analytics-Core/ORATools/actions/workflows/R-CMD-check.yaml)
+ [![Codecov test coverage](https://codecov.io/gh/Dartmouth-Data-Analytics-Core/ORATools/graph/badge.svg)](https://app.codecov.io/gh/Dartmouth-Data-Analytics-Core/ORATools)
 
  <!-- badges: end -->
 
