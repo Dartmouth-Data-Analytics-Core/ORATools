@@ -1,0 +1,42 @@
+# GDSCtools
+
+**Dartmouth Genomic Data Science Core: General Utilities**
+
+ ![Version](https://img.shields.io/badge/version-0.1.0-blue)
+ [![pkgdown documentation](https://img.shields.io/badge/docs-pkgdown-blue.svg)](https://dartmouth-data-analytics-core.github.io/GDSCtools/index.html)
+ ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+
+> [!WARNING]
+> **🚧 In development:**  
+> This package currently supports basic single-cell quality control, differential expression analysis, ORA analysis, and pathway network analysis. More functionalities and utilities will be added, stay tuned!
+
+## Installation
+
+```r
+# Install from github
+devtools::install_github("https://github.com/Dartmouth-Data-Analytics-Core/GDSCtools")
+```
+
+## Dependencies
+
+**CRAN:** igraph, dplyr, ggplot2, ggwordcloud, patchwork, scales, stringr
+
+**Bioconductor:** Seurat, clusterProfiler, org.Mm.eg.db (or org.Hs.eg.db)
+
+Install Bioconductor dependencies first if needed:
+
+```r
+if (!requireNamespace("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+BiocManager::install(c("clusterProfiler", "org.Mm.eg.db"))
+```
+
+## Vignettes
+
+[Loading `CellRanger` outputs as Seurat Objects](https://dartmouth-data-analytics-core.github.io/GDSCtools/articles/Loading-Data.html)  
+[Basic Single Cell GEX Quality Control](https://dartmouth-data-analytics-core.github.io/GDSCtools/articles/single-cell-gex-qc.html)
+[Pathway Network Analysis](https://dartmouth-data-analytics-core.github.io/GDSCtools/articles/network-analysis.html)
+
+## License
+
+MIT
